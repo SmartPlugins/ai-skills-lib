@@ -17,7 +17,7 @@ Trigger: the user's message is mostly a URL, or the user writes "raindrop-it" (w
 
 ## 2. Build the bookmark
 - **Title**: clear and specific, e.g. "Pizza oven dough hydration tips – @chefname (FB reel)". Not the generic platform title.
-- **Excerpt/description** (2–4 sentences): what it is, the key takeaways, why it was likely saved. Include any concrete details from the caption: prices, recipes, addresses, tools, dates, links mentioned.
+- **Description** (2–4 sentences): what it is, the key takeaways, and why it was likely saved, based on available evidence. Include concrete details from the caption: prices, recipes, addresses, tools, dates, links mentioned. This is Raindrop's `excerpt` field, separate from `note`; never leave it blank.
 - **Note**: the raw caption text (as captured from the screenshot/paste), the source platform, the creator handle, and the date saved.
 - **Tags** (3–6, lowercase, hyphenated): platform (facebook, youtube…), content type (reel, article, tool, recipe), and 2–4 topic tags. Before inventing tags, check existing tags in Raindrop and reuse matching ones.
 - **Collection**: list the user's collections and pick the best fit by topic. If the user named a collection in their note, use that.
@@ -32,7 +32,9 @@ Trigger: the user's message is mostly a URL, or the user writes "raindrop-it" (w
 
 ## 3. Save
 - Check for an existing bookmark with the same URL first; if found, update it instead of duplicating.
-- Create the bookmark via the Raindrop.io connector.
+- On create and update, explicitly send the nonempty description in the connector's `excerpt` field (or the field its schema identifies as the Raindrop description), and send the note separately. Do not rely on automatic page parsing or put the description only in the note.
+- If there is not enough context to write a factual description, preserve an existing nonempty description. Otherwise use "Caption not captured - add later" for an unreadable social post, or "Description unavailable - add context later" for another link; do not invent details.
+- Check the returned bookmark, or read it back if the response does not include the description. If the description is blank, correct it with an update and verify again. If the connector cannot set or verify the description, report that explicitly rather than claiming it was saved.
 - If the connector is not connected, say so in one line and give the user the finished title/description/tags so nothing is lost.
 
 ## 3b. GitHub repos found
@@ -42,10 +44,11 @@ If step 5 of section 1 (GitHub repo lookup) found one or more GitHub repos:
 - On yes: check Raindrop for an existing bookmark with that repo URL first (update instead of duplicating). Create it with:
   - Link: the clean repo URL (https://github.com/owner/repo, no tracking params).
   - Title: "owner/repo – <what it does in a few words>".
+  - Description (`excerpt`): a factual summary of what the repository does, or the unavailable-description fallback above when no details are available.
   - Note: what the repo is, key facts (license, stars, what's inside, how to use it), and "Found via: <main bookmark title> (<main bookmark link>)".
   - Tags: github, open-source (if it is) plus the 1–3 topic tags from the main bookmark; reuse existing tags.
   - Collection: Tech › Repos unless a more specific collection clearly fits.
-- Then add the repo bookmark's link to the main bookmark's note, so each points to the other.
+- Apply the same description-writing and verification steps as in section 3. Then add the repo bookmark's link to the main bookmark's note, so each points to the other.
 
 ## 4. Reply (short, phone-friendly)
 One block:

@@ -1,6 +1,6 @@
 # ai-skills-lib
 
-A personal library of Claude skills for saving, organizing and researching links, with Raindrop.io as the bookmark store.
+A personal library of AI agent skills for saving, organizing and researching links, with Raindrop.io as the bookmark store.
 
 ## Skills
 
@@ -18,22 +18,40 @@ A personal library of Claude skills for saving, organizing and researching links
 
 ## Requirements
 
-- Claude with skills enabled (Claude app, Claude Code or a compatible agent).
-- The Raindrop.io connector, signed in. Without it the skills still produce the finished title, description and tags so you can paste them yourself.
+- A compatible agent with skills enabled.
+- A compatible Raindrop.io connector, signed in. Without it the skills can produce the finished title, description and tags for you to paste yourself.
 
 See [docs/raindrop-setup.md](docs/raindrop-setup.md) for connecting Raindrop.
 
 ## Installing the skills
 
-To install all skills for GitHub Copilot in VS Code, run in PowerShell:
+The third-party [skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20 or newer. To install all skills for GitHub Copilot in VS Code, run in PowerShell:
 
 ```powershell
 npx skills add SmartPlugins/ai-skills-lib --skill '*' --agent github-copilot --global --copy
 ```
 
-This uses the third-party [skills CLI](https://github.com/vercel-labs/skills) and requires Node.js 22.20 or newer. Start a new Copilot chat after installation, then type `/raindrop-it` or ask Copilot to use the skill.
+Replace `github-copilot` with the target agent:
 
-To install a specific skill, replace `'*'` with its name. If installing `bookmark-hyperalabs`, also install `raindrop-it`, which it depends on. For Claude Code, replace `github-copilot` with `claude-code`.
+| Agent | `--agent` value |
+|---|---|
+| GitHub Copilot | `github-copilot` |
+| OpenAI Codex | `codex` |
+| Claude Code | `claude-code` |
+| Antigravity | `antigravity` |
+| Kiro CLI | `kiro-cli` |
+
+For example, to install one skill for several agents at once:
+
+```powershell
+npx skills add SmartPlugins/ai-skills-lib --skill raindrop-it --agent codex --agent claude-code --agent antigravity --agent kiro-cli --global --copy
+```
+
+Replace `raindrop-it` with another skill name or use `'*'` for all skills. If installing `bookmark-hyperalabs`, also install `raindrop-it`, which it depends on; select both with `--skill bookmark-hyperalabs --skill raindrop-it`. `--global` installs for your user account; omit it for the current project. `--copy` uses copies instead of symlinks.
+
+Start a new agent session after installation and ask it to use the skill; in Copilot, you can also type `/raindrop-it`.
+
+The CLI targets coding agents, not the ChatGPT or Claude chat apps. For Claude, [upload a ZIP of the skill folder](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills). For ChatGPT, attach the skill file to a chat and ask it to follow the instructions; this is not a CLI installation.
 
 To update installed global skills:
 
@@ -41,7 +59,19 @@ To update installed global skills:
 npx skills update --global
 ```
 
-Saving bookmarks also requires a compatible Raindrop.io connector; installing the skills does not connect it.
+This updates globally installed skills, not only those from this repository. Installs and updates use the published GitHub source; local changes must be pushed first.
+
+### Versioning
+
+Version tags are optional: without one, the installer uses the repository's default branch. For reproducible installs, the CLI supports pinning a full commit SHA or an existing Git tag by appending `@<ref>` to the repository name. Replace `<full-commit-sha>` below with a published commit SHA:
+
+```powershell
+npx skills add 'SmartPlugins/ai-skills-lib@<full-commit-sha>' --skill raindrop-it --agent github-copilot --global --copy
+```
+
+Pinned installs stay on that ref; select a newer commit or tag to move to a newer version. This repository does not currently have version tags.
+
+Saving bookmarks also requires a compatible Raindrop.io connector; installing the skills does not connect it. Connector availability and supported tools vary by agent.
 
 Copy a skill folder into your skills directory, or add it through your Claude app's skill settings:
 

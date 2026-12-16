@@ -17,6 +17,8 @@ The skills write to Raindrop through its connector. Set it up once.
 | Update bookmarks | `update_bookmarks` |
 | Create collections (only after a yes) | `create_collections` |
 
+The bookmark description is Raindrop's `excerpt` field, separate from `note`. The connector must support writing and reading the description for the skills to verify it was saved.
+
 ## Notes
 
 - Semantic tag search (`find_tags` with `search`) and duplicate detection need a Raindrop Pro account. The skills work without it by matching exact names.
