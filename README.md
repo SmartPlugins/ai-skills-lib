@@ -25,13 +25,31 @@ See [docs/raindrop-setup.md](docs/raindrop-setup.md) for connecting Raindrop.
 
 ## Installing the skills
 
+To install all skills for GitHub Copilot in VS Code, run in PowerShell:
+
+```powershell
+npx skills add SmartPlugins/ai-skills-lib --skill '*' --agent github-copilot --global --copy
+```
+
+This uses the third-party [skills CLI](https://github.com/vercel-labs/skills) and requires Node.js 22.20 or newer. Start a new Copilot chat after installation, then type `/raindrop-it` or ask Copilot to use the skill.
+
+To install a specific skill, replace `'*'` with its name. If installing `bookmark-hyperalabs`, also install `raindrop-it`, which it depends on. For Claude Code, replace `github-copilot` with `claude-code`.
+
+To update installed global skills:
+
+```powershell
+npx skills update --global
+```
+
+Saving bookmarks also requires a compatible Raindrop.io connector; installing the skills does not connect it.
+
 Copy a skill folder into your skills directory, or add it through your Claude app's skill settings:
 
 ```
 skills/<skill-name>/SKILL.md
 ```
 
-Installed skills are read-only copies inside the app. Change the source in this repo and re-install to update them.
+Manually installed copies do not update automatically; copy or save them again after changing the source.
 
 See [docs/installation.md](docs/installation.md).
 
