@@ -1,6 +1,6 @@
 ---
 name: bookmark-hyperalabs
-description: Use when the user sends a hyperautomationlabs.co link (a /free/identifier landing page or a direct PDF) to find the PDF it offers, check it, and bookmark it with the landing page's description. Saves with the user's bookmarking skill or tool (such as raindrop-it or Raindrop.io), or hands back the finished fields.
+description: Use when the user sends a hyperautomationlabs.co link (a /free landing page or a direct PDF) to find the PDF it offers, including one hidden behind an email sign-up form, check it, and bookmark it with the landing page's description. Saves with the user's bookmarking skill or tool (such as raindrop-it or Raindrop.io), or hands back the finished fields.
 license: MIT
 metadata:
   author: SmartPlugins - Arun Sashayala
@@ -10,23 +10,34 @@ metadata:
 
 # Bookmark Hyperautomation Labs
 
-Hyperautomation Labs posts a landing page at `https://hyperautomationlabs.co/free/{identifier}` and the real content is a PDF at `https://hyperautomationlabs.co/{identifier}.pdf`. Example: `/free/repo-offer-menu` maps to `/repo-offer-menu.pdf`.
+Hyperautomation Labs posts a landing page at `https://hyperautomationlabs.co/free/{slug}`. The real content is a PDF. Its filename is sometimes the slug (`/free/repo-offer-menu` has `/repo-offer-menu.pdf`) and sometimes unrelated (`/free/january` has `/the-14-day-certificate-plan.pdf`). When the filename is unrelated, the landing page hides the link behind an email sign-up form, and the link is only revealed after the form is submitted.
 
 This skill has two parts: resolve the link into a checked PDF with a description, then hand the result to whatever bookmarking tool the user has. Resolving never depends on a particular bookmark service.
 
 ## Part 1. Resolve
-1. Get the identifier. From a landing page URL, take the last path segment (`repo-offer-menu`). From a PDF URL, take the filename without `.pdf`.
-2. Read the landing page `https://hyperautomationlabs.co/free/{identifier}` with WebFetch. Get the title, the description of what the PDF contains, the price (free or not), and any note about the content.
-3. Validate the PDF: WebFetch `https://hyperautomationlabs.co/{identifier}.pdf` and confirm it is a PDF and its title or summary matches the landing page. Stop if it fails.
+1. Get the slug. From a landing page URL, take the last path segment (`january`). From a PDF URL, you already have the PDF link: skip to step 4.
+2. Read the landing page `https://hyperautomationlabs.co/free/{slug}` with WebFetch. Get the title, the description of what the PDF contains, the price (free or not), and any note about the content.
+3. Find the PDF link, using the first of these that works:
+   1. **The page already links to a PDF**, or the slug guess `https://hyperautomationlabs.co/{slug}.pdf` returns a PDF. Use it.
+   2. **Reveal it through the sign-up form** (see "Revealing a gated PDF link" below). The form is the one with an email field and a button such as "Subscribe + Send PDF".
+   3. **Ask the user** to open the landing page, submit it themselves, and paste the PDF link (or its filename) from the "Your guide is ready" button. Do this if no browser or shell tool is available, or if the form fails.
+4. Validate the PDF: WebFetch the PDF link and confirm it is a PDF and its title or summary matches the landing page. Stop if it fails.
    - If the PDF is not found or does not match, do NOT bookmark the PDF. Tell the user in one line which step failed, and offer to save the landing page instead with the tag `needs-context`.
-4. Build the result:
+5. Build the result:
    - **Link**: the PDF URL.
    - **Title**: the PDF title with "(PDF)" appended.
    - **Description**: a factual summary of the PDF, using the landing page.
-   - **Note**: the landing page description and price, the landing page URL and the identifier, and the source "Hyperautomation Labs".
+   - **Note**: the landing page description and price, the landing page URL and the slug, and the source "Hyperautomation Labs".
    - **Suggested tags**: 2-4 lowercase, hyphenated topic tags based on the content.
 
-Do not sign up for the email list or enter any details on the landing page.
+### Revealing a gated PDF link
+Submitting the form signs the entered address up to the Hyperautomation AI Report newsletter and sends the guide by email; the page then shows the PDF link. Say this to the user in one line before you submit. Rules:
+
+- **Use a placeholder address that cannot receive mail**: `bookmark@example.com` (the `example.com` domain is reserved and has no mailboxes, so no one receives the newsletter). Never use the user's real email, name or any other personal detail, and never use an address at a real domain such as `a@a.com`, which belongs to someone else. If the form rejects the placeholder, stop and ask the user which address to use.
+- **Submit once per link.** Do not retry in a loop. If it fails, go to the "ask the user" option.
+- **With a browser tool**: type the placeholder into the email field, click the submit button, wait for "Your guide is ready", and read the `href` of the download button. That `href` is the PDF link. Click nothing else on the page (no "Get the full library", no payment, no other signup).
+- **With a shell but no browser**: send the same request the page makes, a `POST` to `https://hyperautomationlabs.co/api/lead-magnet` with JSON `{"email": "<placeholder>", "slug": "<slug>"}`. The response's `pdfUrl` is the PDF link. This is read from the page's own code and may change; if the response has no `pdfUrl`, go to the "ask the user" option.
+- If the response also lists extra PDFs (`extraPdfs`), mention them in one line and bookmark only the main PDF unless the user asks for more.
 
 ## Part 2. Hand off the result
 Pass the result to the user's bookmarking tool, using the first of these that is available:
