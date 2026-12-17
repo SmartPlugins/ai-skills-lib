@@ -1,6 +1,6 @@
 {
   "name": "ai-skills-lib",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Skills for saving, describing and organizing links, with Raindrop.io as the bookmark store.",
   "author": {
     "name": "SmartPlugins - Arun Sashayala",

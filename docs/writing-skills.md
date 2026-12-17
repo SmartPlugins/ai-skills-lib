@@ -2,6 +2,8 @@
 
 Each skill is one folder with a `SKILL.md` file.
 
+**Add or change a skill with the `anthropic-skills:skill-creator` skill.** Load it first, then follow its loop: capture what the skill should do, draft or edit it, write a few realistic test prompts, run them, review the results and improve. It also checks that the description triggers reliably. Then run the checks in [Testing](#testing).
+
 ## Format
 
 ```markdown
@@ -11,7 +13,7 @@ description: One sentence saying when to use it. No angle brackets.
 license: MIT
 metadata:
   author: SmartPlugins - Arun Sashayala
-  version: "0.1.0"
+  version: "0.1.1"
   repository: https://github.com/SmartPlugins/ai-skills-lib
 ---
 

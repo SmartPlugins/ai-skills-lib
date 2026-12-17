@@ -1,0 +1,11 @@
+{
+  "pdfUrl": "https://hyperautomationlabs.co/the-14-day-certificate-plan.pdf",
+  "extraPdfs": [
+    {
+      "label": "Bonus: certificate tracker",
+      "url": "https://hyperautomationlabs.co/certificate-tracker.pdf"
+    }
+  ],
+  "emailSent": true,
+  "alreadySubscribed": false
+}

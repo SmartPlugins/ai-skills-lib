@@ -7,7 +7,7 @@ A personal library of AI agent skills for saving, organizing and researching lin
 | Skill | Trigger | What it does |
 |---|---|---|
 | [`raindrop-it`](skills/raindrop-it/SKILL.md) | A message that is mostly a URL, a pasted post or screenshot, `/raindrop-it`, or the words "raindrop-it", "rd" or "save" | Reads the link (asking for pasted captions when a post is blocked), writes a title, description, note and tags, picks a collection, and saves to Raindrop. Offers a separate bookmark for any GitHub repo it finds, and saves a site and its repo as a linked pair. Handles several links in one message. |
-| [`bookmark-hyperalabs`](skills/bookmark-hyperalabs/SKILL.md) | A `hyperautomationlabs.co` landing page or PDF link | Finds the PDF behind a `/free/<identifier>` landing page, checks it exists and matches, and uses the landing page's text as the note. Then hands the result to your bookmarking tool. |
+| [`bookmark-hyperalabs`](skills/bookmark-hyperalabs/SKILL.md) | A `hyperautomationlabs.co` landing page or PDF link | Finds the PDF behind a `/free/<slug>` landing page (including one hidden behind an email sign-up form, which it reveals using a placeholder address that cannot receive mail), checks it exists and matches, and uses the landing page's text as the note. Then hands the result to your bookmarking tool. |
 
 ## How the skills fit together
 
