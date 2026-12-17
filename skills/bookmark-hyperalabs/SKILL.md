@@ -1,6 +1,6 @@
 ---
 name: bookmark-hyperalabs
-description: Use when the user sends a hyperautomationlabs.co link (a /free landing page or a direct PDF) to find the PDF it offers, including one hidden behind an email sign-up form, check it, and bookmark it with the landing page's description. Saves with the user's bookmarking skill or tool (such as raindrop-it or Raindrop.io), or hands back the finished fields.
+description: Use when the user sends any hyperautomationlabs.co link (a /free landing page or a direct PDF), even if they only paste the URL, to find the PDF it offers, including one hidden behind an email sign-up form, check it, and bookmark it with the landing page's description. Make sure to use this skill whenever a hyperautomationlabs.co link appears with a request to save, bookmark or raindrop it. It saves with the user's bookmarking skill or tool (such as raindrop-it or Raindrop.io), or hands back the finished fields.
 license: MIT
 metadata:
   author: SmartPlugins - Arun Sashayala
