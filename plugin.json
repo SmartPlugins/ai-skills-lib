@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "smartplugins",
+  "name": "ai-skills-lib",
   "version": "0.1.2",
   "description": "Skills for saving, describing and organizing links, with Raindrop.io as the bookmark store.",
   "author": {

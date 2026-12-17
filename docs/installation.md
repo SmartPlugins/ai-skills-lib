@@ -2,7 +2,7 @@
 
 ## Option 1: Plugin or skills CLI
 
-Claude Code (the bundle `smartplugins` or a single skill), Codex (the bundle) and the skills CLI (any single skill) can install straight from GitHub. See [Installing the skills](../README.md#installing-the-skills) in the README.
+Claude Code (the bundle `ai-skills-lib` or a single skill, from the `smartplugins` marketplace), Codex (the bundle) and the skills CLI (any single skill) can install straight from GitHub. See [Installing the skills](../README.md#installing-the-skills) in the README.
 
 ## Option 2: Claude app or agent with skill folders
 

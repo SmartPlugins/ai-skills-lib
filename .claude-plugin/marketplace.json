@@ -1,13 +1,13 @@
 {
-  "name": "ai-skills-lib",
-  "description": "A personal library of AI agent skills for saving, organizing and researching links.",
+  "name": "smartplugins",
+  "description": "Agent skills and plugins from SmartPlugins.",
   "owner": {
     "name": "SmartPlugins - Arun Sashayala",
     "url": "https://github.com/SmartPlugins"
   },
   "plugins": [
     {
-      "name": "smartplugins",
+      "name": "ai-skills-lib",
       "source": "./",
       "description": "Both skills together: save and describe links in Raindrop.io (raindrop-it) and bookmark Hyperautomation Labs PDFs (bookmark-hyperalabs).",
       "version": "0.1.2"

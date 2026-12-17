@@ -1,11 +1,11 @@
 {
-  "name": "ai-skills-lib",
+  "name": "smartplugins",
   "interface": {
-    "displayName": "AI Skills Library"
+    "displayName": "SmartPlugins"
   },
   "plugins": [
     {
-      "name": "smartplugins",
+      "name": "ai-skills-lib",
       "source": {
         "source": "local",
         "path": "./"

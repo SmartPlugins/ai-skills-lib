@@ -42,7 +42,7 @@ def collect_versions():
 
 
 def check_names():
-    """The bundle plugin must have one name in every manifest, or installs break."""
+    """The bundle plugin and the marketplace must each have one name everywhere, or installs break."""
     marketplace = read_json(".claude-plugin/marketplace.json")["plugins"]
     names = {
         ".claude-plugin/plugin.json": read_json(".claude-plugin/plugin.json").get("name"),
@@ -52,10 +52,17 @@ def check_names():
     }
     skill_names = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
     entry_names = {plugin.get("name") for plugin in marketplace[1:]}
-    ok = len(set(names.values())) == 1 and entry_names == skill_names
+    marketplace_names = {
+        ".claude-plugin/marketplace.json": read_json(".claude-plugin/marketplace.json").get("name"),
+        ".agents/plugins/marketplace.json": read_json(".agents/plugins/marketplace.json").get("name"),
+    }
+    marketplaces_agree = len(set(marketplace_names.values())) == 1
+    ok = len(set(names.values())) == 1 and entry_names == skill_names and marketplaces_agree
     for source, name in names.items():
         print(f"{'ok' if len(set(names.values())) == 1 else 'MISMATCH':9} name {name}  {source}")
     print(f"{'ok' if entry_names == skill_names else 'MISMATCH':9} per-skill entries {sorted(entry_names)} vs skills {sorted(skill_names)}")
+    for source, name in marketplace_names.items():
+        print(f"{'ok' if marketplaces_agree else 'MISMATCH':9} marketplace {name}  {source}")
     return ok
 
 

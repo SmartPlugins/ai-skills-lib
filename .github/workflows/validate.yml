@@ -54,7 +54,7 @@ jobs:
         run: |
           npm install --global @openai/codex
           codex plugin marketplace add .
-          codex plugin add smartplugins@ai-skills-lib
+          codex plugin add ai-skills-lib@smartplugins
           for skill in raindrop-it bookmark-hyperalabs; do
-            test -f "$HOME"/.codex/plugins/cache/ai-skills-lib/smartplugins/*/skills/"$skill"/SKILL.md
+            test -f "$HOME"/.codex/plugins/cache/smartplugins/ai-skills-lib/*/skills/"$skill"/SKILL.md
           done
