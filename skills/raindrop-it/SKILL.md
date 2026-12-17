@@ -4,7 +4,7 @@ description: Use when the user shares a link (often from a phone, such as Facebo
 license: MIT
 metadata:
   author: SmartPlugins - Arun Sashayala
-  version: "0.1.1"
+  version: "0.1.2"
   repository: https://github.com/SmartPlugins/ai-skills-lib
 ---
 

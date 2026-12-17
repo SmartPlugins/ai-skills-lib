@@ -30,6 +30,12 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         run: python scripts/check_versions.py "${GITHUB_REF_NAME}"
 
+      - name: Validate plugin.json against its declared schema
+        run: |
+          python -m venv "$RUNNER_TEMP/schema-venv"
+          "$RUNNER_TEMP/schema-venv/bin/pip" install --quiet jsonschema
+          "$RUNNER_TEMP/schema-venv/bin/python" scripts/validate_plugin_schema.py
+
       - name: Validate skill frontmatter (Agent Skills reference validator)
         run: |
           git clone --depth 1 https://github.com/agentskills/agentskills.git "$RUNNER_TEMP/agentskills"
@@ -43,3 +49,12 @@ jobs:
         run: |
           npm install --global @anthropic-ai/claude-code
           claude plugin validate . --strict
+
+      - name: Install the plugin with the Codex CLI
+        run: |
+          npm install --global @openai/codex
+          codex plugin marketplace add .
+          codex plugin add ai-skills-lib@ai-skills-lib
+          for skill in raindrop-it bookmark-hyperalabs; do
+            test -f "$HOME"/.codex/plugins/cache/ai-skills-lib/ai-skills-lib/*/skills/"$skill"/SKILL.md
+          done
