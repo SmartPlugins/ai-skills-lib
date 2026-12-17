@@ -1,6 +1,6 @@
 {
   "name": "ai-skills-lib",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Skills for saving, describing and organizing links, with Raindrop.io as the bookmark store.",
   "author": {
     "name": "SmartPlugins - Arun Sashayala",
@@ -9,5 +9,9 @@
   "homepage": "https://github.com/SmartPlugins/ai-skills-lib",
   "repository": "https://github.com/SmartPlugins/ai-skills-lib",
   "license": "MIT",
-  "keywords": ["bookmarks", "raindrop", "skills"]
+  "keywords": [
+    "bookmarks",
+    "raindrop",
+    "skills"
+  ]
 }

@@ -25,17 +25,24 @@ See [docs/raindrop-setup.md](docs/raindrop-setup.md) for connecting Raindrop.
 
 ### As a plugin (Claude Code, Codex and other Agent Plugins clients)
 
-Claude Code:
+Claude Code (the marketplace is `smartplugins`; install both skills together, or just one):
 
 ```
 /plugin install ai-skills-lib --marketplace SmartPlugins/ai-skills-lib
+/plugin install raindrop-it --marketplace SmartPlugins/ai-skills-lib
+/plugin install bookmark-hyperalabs --marketplace SmartPlugins/ai-skills-lib
 ```
 
-Codex: add the marketplace, then install `ai-skills-lib` from the Plugins directory in the Codex app.
+Once the marketplace is added, the short form is `/plugin install ai-skills-lib@smartplugins` (or `raindrop-it@smartplugins`).
+
+Codex (bundle only): add the marketplace, then install `ai-skills-lib`.
 
 ```powershell
 codex plugin marketplace add SmartPlugins/ai-skills-lib
+codex plugin add ai-skills-lib@smartplugins
 ```
+
+For a single skill in Codex or any other agent, use the skills CLI below.
 
 The repository root also holds an Agent Plugins `plugin.json`, which other clients that support the format can read. Plugin installs update through the platform's own plugin update flow.
 
@@ -108,7 +115,7 @@ ai-skills-lib/
 ├── README.md
 ├── LICENSE
 ├── plugin.json                  Agent Plugins manifest
-├── .claude-plugin/              Claude Code plugin and marketplace
+├── .claude-plugin/              Claude Code plugin and marketplace (bundle and per-skill entries)
 ├── .agents/plugins/             Codex marketplace
 ├── .github/workflows/           Validation checks
 ├── scripts/check_versions.py    Checks versions agree

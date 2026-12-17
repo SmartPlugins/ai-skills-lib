@@ -13,7 +13,7 @@ description: One sentence saying when to use it. No angle brackets.
 license: MIT
 metadata:
   author: SmartPlugins - Arun Sashayala
-  version: "0.1.1"
+  version: "0.1.2"
   repository: https://github.com/SmartPlugins/ai-skills-lib
 ---
 
