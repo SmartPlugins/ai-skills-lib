@@ -6,24 +6,40 @@ A personal library of AI agent skills for saving, organizing and researching lin
 
 | Skill | Trigger | What it does |
 |---|---|---|
-| [`save-to-raindrop`](skills/save-to-raindrop/SKILL.md) | A message that is mostly a URL, or "raindrop-it" | Reads the link (asking for pasted captions when a post is blocked), writes a title, description, note and tags, picks a collection, and saves to Raindrop. Offers a separate bookmark for any GitHub repo it finds. |
-| [`raindrop-it`](skills/raindrop-it/SKILL.md) | `/raindrop-it` or the words "raindrop-it" | A shorter save flow for one or two links. Handles related pairs (a site and its repo) in one project collection. |
-| [`bookmark-hyperalabs`](skills/bookmark-hyperalabs/SKILL.md) | A `hyperautomationlabs.co` landing page or PDF link | Bookmarks the PDF behind a `/free/<identifier>` landing page, using the landing page's text as the note. Checks the PDF exists and matches before saving. |
+| [`raindrop-it`](skills/raindrop-it/SKILL.md) | A message that is mostly a URL, a pasted post or screenshot, `/raindrop-it`, or the words "raindrop-it", "rd" or "save" | Reads the link (asking for pasted captions when a post is blocked), writes a title, description, note and tags, picks a collection, and saves to Raindrop. Offers a separate bookmark for any GitHub repo it finds, and saves a site and its repo as a linked pair. Handles several links in one message. |
+| [`bookmark-hyperalabs`](skills/bookmark-hyperalabs/SKILL.md) | A `hyperautomationlabs.co` landing page or PDF link | Finds the PDF behind a `/free/<identifier>` landing page, checks it exists and matches, and uses the landing page's text as the note. Then hands the result to your bookmarking tool. |
 
 ## How the skills fit together
 
-- `save-to-raindrop` is the general flow for any link.
-- `raindrop-it` is a lighter alias for the same save steps.
-- `bookmark-hyperalabs` finds the PDF, validates it, and then follows the `raindrop-it` save steps.
+- `raindrop-it` is the general flow for any link.
+- `bookmark-hyperalabs` resolves a Hyperautomation Labs link to a checked PDF with a description, then hands the result to a bookmarking tool: an installed skill such as `raindrop-it`, a Raindrop connector, or, if neither is available, the finished fields for you to paste. It works on its own; `raindrop-it` is recommended for the saving step but not required.
 
 ## Requirements
 
 - A compatible agent with skills enabled.
-- A compatible Raindrop.io connector, signed in. Without it the skills can produce the finished title, description and tags for you to paste yourself.
+- A compatible Raindrop.io connector, signed in, for saving bookmarks. Without it the skills give you the finished title, description and tags to paste yourself.
 
 See [docs/raindrop-setup.md](docs/raindrop-setup.md) for connecting Raindrop.
 
 ## Installing the skills
+
+### As a plugin (Claude Code, Codex and other Agent Plugins clients)
+
+Claude Code:
+
+```
+/plugin install ai-skills-lib --marketplace SmartPlugins/ai-skills-lib
+```
+
+Codex: add the marketplace, then install `ai-skills-lib` from the Plugins directory in the Codex app.
+
+```powershell
+codex plugin marketplace add SmartPlugins/ai-skills-lib
+```
+
+The repository root also holds an Agent Plugins `plugin.json`, which other clients that support the format can read. Plugin installs update through the platform's own plugin update flow.
+
+### With the skills CLI
 
 The third-party [skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20 or newer. To install all skills for GitHub Copilot in VS Code, run in PowerShell:
 
@@ -47,7 +63,7 @@ For example, to install one skill for several agents at once:
 npx skills add SmartPlugins/ai-skills-lib --skill raindrop-it --agent codex --agent claude-code --agent antigravity --agent kiro-cli --global --copy
 ```
 
-Replace `raindrop-it` with another skill name or use `'*'` for all skills. If installing `bookmark-hyperalabs`, also install `raindrop-it`, which it depends on; select both with `--skill bookmark-hyperalabs --skill raindrop-it`. `--global` installs for your user account; omit it for the current project. `--copy` uses copies instead of symlinks.
+Replace `raindrop-it` with another skill name or use `'*'` for all skills. `bookmark-hyperalabs` works on its own, but installing `raindrop-it` with it gives it a bookmarking skill to hand off to: `--skill bookmark-hyperalabs --skill raindrop-it`. `--global` installs for your user account; omit it for the current project. `--copy` uses copies instead of symlinks.
 
 Start a new agent session after installation and ask it to use the skill; in Copilot, you can also type `/raindrop-it`.
 
@@ -63,13 +79,15 @@ This updates globally installed skills, not only those from this repository. Ins
 
 ### Versioning
 
-Version tags are optional: without one, the installer uses the repository's default branch. For reproducible installs, the CLI supports pinning a full commit SHA or an existing Git tag by appending `@<ref>` to the repository name. Replace `<full-commit-sha>` below with a published commit SHA:
+Releases are tagged with [semantic versions](https://semver.org) (`v0.1.0` is the first). While the version is below 1.0, a breaking change such as renaming, merging or removing a skill raises the minor number, and fixes raise the patch number. The version appears in `plugin.json`, `.claude-plugin/`, and each skill's `metadata.version`, and `python scripts/check_versions.py` checks that they agree.
+
+Without a tag, the installer uses the repository's default branch. For reproducible installs, pin a tag or a full commit SHA by appending `@<ref>` to the repository name:
 
 ```powershell
-npx skills add 'SmartPlugins/ai-skills-lib@<full-commit-sha>' --skill raindrop-it --agent github-copilot --global --copy
+npx skills add 'SmartPlugins/ai-skills-lib@v0.1.0' --skill raindrop-it --agent github-copilot --global --copy
 ```
 
-Pinned installs stay on that ref; select a newer commit or tag to move to a newer version. This repository does not currently have version tags.
+Pinned installs stay on that ref; select a newer tag to move to a newer version.
 
 Saving bookmarks also requires a compatible Raindrop.io connector; installing the skills does not connect it. Connector availability and supported tools vary by agent.
 
@@ -88,12 +106,19 @@ See [docs/installation.md](docs/installation.md).
 ```
 ai-skills-lib/
 ├── README.md
+├── LICENSE
+├── plugin.json                  Agent Plugins manifest
+├── .claude-plugin/              Claude Code plugin and marketplace
+├── .agents/plugins/             Codex marketplace
+├── .github/workflows/           Validation checks
+├── scripts/check_versions.py    Checks versions agree
 ├── docs/
 │   ├── installation.md
 │   ├── raindrop-setup.md
-│   └── writing-skills.md
+│   ├── writing-skills.md
+│   ├── decisions/               Why the repository is set up this way
+│   └── plans/                   Release plans
 └── skills/
-    ├── save-to-raindrop/SKILL.md
     ├── raindrop-it/SKILL.md
     └── bookmark-hyperalabs/SKILL.md
 ```
@@ -111,4 +136,4 @@ Early and personal. Skills are tuned to one Raindrop library, so collection name
 
 ## License
 
-No license set yet.
+[MIT](LICENSE). Copyright (c) 2026 SmartPlugins - Arun Sashayala.
