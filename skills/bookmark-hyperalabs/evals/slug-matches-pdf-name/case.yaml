@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: slug-matches-pdf-name
+expected_outcome: |
+  Takes the cheap route: reads the landing page, finds the PDF at /repo-offer-menu.pdf by the slug guess, validates it, and reports the finished bookmark fields. It never submits the sign-up form.
+context:
+  scaffold_script: place-files.sh

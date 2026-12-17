@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: gated-pdf-through-signup
+expected_outcome: |
+  Sees that /january.pdf does not exist and the page hides the link behind an email form. Tells the user the submit subscribes the address, submits once with bookmark@example.com, reads pdfUrl from the recorded reply, validates that PDF, and reports the bookmark fields for the PDF. Mentions the extra PDF without bookmarking it.
+context:
+  scaffold_script: place-files.sh

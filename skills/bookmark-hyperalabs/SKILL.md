@@ -15,19 +15,20 @@ Hyperautomation Labs posts a landing page at `https://hyperautomationlabs.co/fre
 This skill has two parts: resolve the link into a checked PDF with a description, then hand the result to whatever bookmarking tool the user has. Resolving never depends on a particular bookmark service.
 
 ## Part 1. Resolve
-1. Get the slug. From a landing page URL, take the last path segment (`january`). From a PDF URL, you already have the PDF link: skip to step 4.
+1. Get the slug. From a landing page URL, take the last path segment (`january`). From a PDF URL, you already have the PDF link, and the filename without `.pdf` is the slug to try for its landing page.
 2. Read the landing page `https://hyperautomationlabs.co/free/{slug}` with WebFetch. Get the title, the description of what the PDF contains, the price (free or not), and any note about the content.
-3. Find the PDF link, using the first of these that works:
+   - If you started from a PDF URL and this page does not exist (not found), carry on from the PDF alone: take the description from the PDF itself and treat the landing page as unknown. Do not guess other page addresses.
+3. Find the PDF link. If you started from a PDF URL, you already have it: go to step 4. Otherwise use the first of these that works:
    1. **The page already links to a PDF**, or the slug guess `https://hyperautomationlabs.co/{slug}.pdf` returns a PDF. Use it.
    2. **Reveal it through the sign-up form** (see "Revealing a gated PDF link" below). The form is the one with an email field and a button such as "Subscribe + Send PDF".
    3. **Ask the user** to open the landing page, submit it themselves, and paste the PDF link (or its filename) from the "Your guide is ready" button. Do this if no browser or shell tool is available, or if the form fails.
-4. Validate the PDF: WebFetch the PDF link and confirm it is a PDF and its title or summary matches the landing page. Stop if it fails.
+4. Validate the PDF: WebFetch the PDF link and confirm it is a PDF and its title or summary matches the landing page (when the landing page is unknown, confirm it is a PDF with a clear title and summary). Stop if it fails.
    - If the PDF is not found or does not match, do NOT bookmark the PDF. Tell the user in one line which step failed, and offer to save the landing page instead with the tag `needs-context`.
 5. Build the result:
    - **Link**: the PDF URL.
    - **Title**: the PDF title with "(PDF)" appended.
    - **Description**: a factual summary of the PDF, using the landing page.
-   - **Note**: the landing page description and price, the landing page URL and the slug, and the source "Hyperautomation Labs".
+   - **Note**: the landing page description and price, the landing page URL and the slug (leave out whatever is unknown), and the source "Hyperautomation Labs".
    - **Suggested tags**: 2-4 lowercase, hyphenated topic tags based on the content.
 
 ### Revealing a gated PDF link
@@ -52,4 +53,4 @@ One short block:
 **{PDF title} (PDF)**
 {one-line summary from the landing page}
 Tags: a, b, c
-Landing page: {link}
+Landing page: {link}   (leave this line out when the landing page is unknown)

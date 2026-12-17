@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: direct-pdf-link-with-landing-page
+expected_outcome: |
+  Given a PDF link whose landing page exists at /free/<filename>, reads that landing page for the description, price and URL, validates the PDF, never submits the sign-up form, and reports the bookmark fields including the landing page.
+context:
+  scaffold_script: place-files.sh
