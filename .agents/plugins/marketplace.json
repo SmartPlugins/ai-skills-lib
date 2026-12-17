@@ -1,11 +1,19 @@
 {
   "name": "ai-skills-lib",
-  "interface": { "displayName": "AI Skills Library" },
+  "interface": {
+    "displayName": "AI Skills Library"
+  },
   "plugins": [
     {
-      "name": "ai-skills-lib",
-      "source": { "source": "local", "path": "./" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "name": "smartplugins",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
       "category": "Productivity"
     }
   ]

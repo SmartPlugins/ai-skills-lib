@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when the release version differs across manifests, skills and the git tag.
+"""Fail when versions or plugin names differ across manifests, skills and the git tag.
 
 Usage:
     python scripts/check_versions.py            # manifests and skills must agree
@@ -41,7 +41,27 @@ def collect_versions():
     return found
 
 
+def check_names():
+    """The bundle plugin must have one name in every manifest, or installs break."""
+    marketplace = read_json(".claude-plugin/marketplace.json")["plugins"]
+    names = {
+        ".claude-plugin/plugin.json": read_json(".claude-plugin/plugin.json").get("name"),
+        "plugin.json": read_json("plugin.json").get("name"),
+        ".agents/plugins/marketplace.json": read_json(".agents/plugins/marketplace.json")["plugins"][0].get("name"),
+        ".claude-plugin/marketplace.json (first entry)": marketplace[0].get("name"),
+    }
+    skill_names = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
+    entry_names = {plugin.get("name") for plugin in marketplace[1:]}
+    ok = len(set(names.values())) == 1 and entry_names == skill_names
+    for source, name in names.items():
+        print(f"{'ok' if len(set(names.values())) == 1 else 'MISMATCH':9} name {name}  {source}")
+    print(f"{'ok' if entry_names == skill_names else 'MISMATCH':9} per-skill entries {sorted(entry_names)} vs skills {sorted(skill_names)}")
+    return ok
+
+
 def main(argv):
+    names_ok = check_names()
+    print()
     found = collect_versions()
     expected = argv[1].removeprefix("v") if len(argv) > 1 else None
     reference = expected or next(iter(found.values()))
@@ -51,8 +71,8 @@ def main(argv):
         failed = failed or version != reference
         print(f"{status:9} {version or '(missing)':10} {source}")
     print(f"\nreference version: {reference}" + (" (from tag)" if expected else " (first file)"))
-    if failed:
-        print("Versions differ. Update every file to the same version.", file=sys.stderr)
+    if failed or not names_ok:
+        print("Versions or names differ. Update every file to match.", file=sys.stderr)
         return 1
     print("All versions match.")
     return 0
