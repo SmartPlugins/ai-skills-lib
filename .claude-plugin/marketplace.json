@@ -10,13 +10,13 @@
       "name": "ai-skills-lib",
       "source": "./",
       "description": "Both skills together: save and describe links in Raindrop.io (raindrop-it) and bookmark Hyperautomation Labs PDFs (bookmark-hyperalabs).",
-      "version": "0.1.2"
+      "version": "0.1.3"
     },
     {
       "name": "raindrop-it",
       "source": "./skills/raindrop-it",
       "description": "Research a link and save it to Raindrop.io with a description, note, collection and tags.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": {
         "name": "SmartPlugins - Arun Sashayala",
         "url": "https://github.com/SmartPlugins"
@@ -32,7 +32,7 @@
       "name": "bookmark-hyperalabs",
       "source": "./skills/bookmark-hyperalabs",
       "description": "Find the PDF behind a Hyperautomation Labs page, check it, and bookmark it with the landing page's description.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": {
         "name": "SmartPlugins - Arun Sashayala",
         "url": "https://github.com/SmartPlugins"

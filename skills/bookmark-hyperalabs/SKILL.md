@@ -4,7 +4,7 @@ description: Use when the user sends any hyperautomationlabs.co link (a /free la
 license: MIT
 metadata:
   author: SmartPlugins - Arun Sashayala
-  version: "0.1.2"
+  version: "0.1.3"
   repository: https://github.com/SmartPlugins/ai-skills-lib
 ---
 
