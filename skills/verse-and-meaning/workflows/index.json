@@ -1,0 +1,59 @@
+{
+  "verse-background": {
+    "file": "verse-background.json",
+    "makes": "a picture without words to set a verse on (Z-Image Turbo)",
+    "settings": {
+      "prompt": {
+        "to": [
+          "4.text"
+        ],
+        "required": true,
+        "about": "the scene and light, a calm empty area for the text, and 'no text'"
+      },
+      "width": {
+        "to": [
+          "6.width"
+        ],
+        "about": "pixels, a multiple of 16"
+      },
+      "height": {
+        "to": [
+          "6.height"
+        ],
+        "about": "pixels, a multiple of 16"
+      },
+      "seed": {
+        "to": [
+          "8.seed"
+        ],
+        "about": "change it for another take"
+      },
+      "model": {
+        "to": [
+          "1.unet_name"
+        ],
+        "about": "another Z-Image Turbo file, such as an int8 one on a small machine"
+      }
+    },
+    "models": [
+      {
+        "folder": "diffusion_models",
+        "file": "z_image_turbo_bf16.safetensors",
+        "gb": 11.46,
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors"
+      },
+      {
+        "folder": "text_encoders",
+        "file": "qwen_3_4b.safetensors",
+        "gb": 7.49,
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors"
+      },
+      {
+        "folder": "vae",
+        "file": "ae.safetensors",
+        "gb": 0.32,
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors"
+      }
+    ]
+  }
+}

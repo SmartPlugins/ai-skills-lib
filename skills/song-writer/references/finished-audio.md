@@ -8,7 +8,7 @@ Look at what this session and the user already have. Take the first that fits, a
 
 1. **Their own voice.** The best choice for a personal or devotional song. They sing over `-backing` on headphones, recorded on a phone or any audio app. Move the key first if the top note is a strain.
 2. **A music tool connected to this session.** Read its description for whether it sings given lyrics, which languages it handles, its length limit, whether it accepts a melody or reference audio, and what it costs. If it spends credits or uploads a file, say so and get a yes.
-3. **An app or generator the user has**, on their computer, their network or the web. Give them the prompt pack to paste. If they have a setup of their own that you can reach, use it as they have it.
+3. **An app or generator the user has**, on their computer, their network or the web. Give them the prompt pack to paste. If they run ComfyUI or VoiceStudio, see [workflows.md](workflows.md).
 4. **Nothing yet.** Look up what is current, since these tools change monthly: compare two or three on language, sung lyrics, melody input, price and rights to the output, with the date you checked. Don't recommend from memory.
 
 A music app with the MIDI file is always open too: each part can be given real instruments.

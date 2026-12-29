@@ -24,6 +24,7 @@ A personal library of AI agent skills for saving and researching links, with Rai
 - A compatible Raindrop.io connector, signed in, for saving bookmarks. Without it the skills give you the finished title, description and tags to paste yourself.
 - For `stem-and-frame`: a browser tool to measure a link, or Python 3 with numpy plus ffmpeg to measure a file. Karaoke tracks need sherpa-onnx with two small models (120 MB); timing a page from a recording needs a speech model (about 500 MB) or a VoiceStudio app on your network. Both are optional.
 - For `song-writer`: Python 3.9 or newer. The guide and backing tracks also need numpy, and ffmpeg for MP3.
+- Optional, for the three music and verse skills: a computer running ComfyUI 0.50 or newer. Each skill carries its own workflows in `workflows/` (sung songs, backing music, video stills, verse card pictures). Models are separate downloads of 7 to 19 GB, listed with links by `scripts/comfy.py check`, and are never stored in this repo.
 - For `verse-and-meaning`: Python 3 for the script converter; nothing else to install.
 
 See [docs/raindrop-setup.md](docs/raindrop-setup.md) for connecting Raindrop.

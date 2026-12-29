@@ -115,6 +115,10 @@ When the user wants the voice taken out, the music taken out, or the sound pulle
 
 If the user has a VoiceStudio or OmniVoice app and wants the listening done there, see [references/voice-studio.md](references/voice-studio.md). It is optional, and everything works without it.
 
+## 8. First sound or picture
+
+If the user runs ComfyUI and wants to hear or see the brief, [references/workflows.md](references/workflows.md) has two optional workflows: new backing music, and a still in the look of the video. Offer them only when they have it.
+
 ## Rights and voices
 
 - Style, tempo, scale, structure and theme are free to learn from. The recording, melody and lyrics usually belong to someone. If the user wants to publish a cover or reuse them, tell them to get permission or a license, and mention any terms in the description. Traditional texts may be public domain while a given recording is not.

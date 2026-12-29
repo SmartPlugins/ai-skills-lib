@@ -37,6 +37,9 @@ jobs:
             python skills/song-writer/scripts/song.py build "$song" -o "$RUNNER_TEMP/songs"
           done
 
+      - name: Workflow files are sound
+        run: python scripts/check_workflows.py
+
       - name: Validate plugin.json against its declared schema
         run: |
           python -m venv "$RUNNER_TEMP/schema-venv"

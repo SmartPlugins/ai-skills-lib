@@ -556,6 +556,20 @@ class Song:
         return {"duration": r2(self.total), "sections": secs, "rows": rows}
 
 
+    def generator(self):
+        """Settings for a music generator that has separate fields; comfy.py reads it."""
+        h = self.head
+        third = "minor" if 3 in self.scale and 4 not in self.scale else "major"
+        lang = {"telugu": "te", "hindi": "hi", "sanskrit": "sa", "english": "en", "tamil": "ta"}.get(h["language"].lower(), h["language"].lower())
+        out = {"lyrics": self.lyrics().strip(), "language": lang or "en", "keyscale": f"{NAMES[(self.tonic + self.shift) % 12]} {third}",
+               "bpm": round(self.tempo * 4 / self.bottom), "seconds": round(self.seconds(self.total - self.count_in))}
+        if str(self.bar) in ("2", "3", "4", "6"):
+            out["timesignature"] = str(self.bar)
+        if h["style"]:
+            out["style"] = h["style"]
+        return out
+
+
 def beat_text(v):
     return f"{v:g}" if abs(v * 4 - round(v * 4)) < EPS else f"{round(v * 3)}/3" if abs(v * 3 - round(v * 3)) < 1e-3 else f"{v:.2f}"
 
@@ -706,7 +720,9 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         stem = re.sub(r"[^\w -]+", "", song.head["title"]).strip().replace(" ", "-") or "song"
         made = []
+        fields = song.generator()
         for name, body in ((f"{stem}-lead-sheet.md", song.lead_sheet()), (f"{stem}-lyrics.txt", song.lyrics()),
+                           (f"{stem}-generator.json", json.dumps(fields, ensure_ascii=False, indent=2)),
                            (f"{stem}-timeline.json", json.dumps(song.timeline(), ensure_ascii=False))):
             (out / name).write_text(body, encoding="utf-8")
             made.append(name)

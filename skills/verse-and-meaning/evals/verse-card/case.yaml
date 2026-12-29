@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: verse-card
+expected_outcome: |
+  Builds a card with the exact Telugu text as real text, without needing an image tool, and offers a picture as an option.

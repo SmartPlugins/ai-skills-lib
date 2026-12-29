@@ -1,0 +1,130 @@
+{
+  "instrumental": {
+    "file": "instrumental.json",
+    "makes": "new backing music from a brief, with no voice (ACE-Step 1.5 turbo)",
+    "settings": {
+      "style": {
+        "to": [
+          "4.tags"
+        ],
+        "required": true,
+        "about": "genre, instruments, voice, energy. 40 to 80 words, no artist names"
+      },
+      "seconds": {
+        "to": [
+          "4.duration",
+          "5.seconds"
+        ],
+        "about": "length, 1 to 1000. Use 20 to 30 for a first test"
+      },
+      "bpm": {
+        "to": [
+          "4.bpm"
+        ],
+        "about": "quarter notes a minute, 10 to 300"
+      },
+      "timesignature": {
+        "to": [
+          "4.timesignature"
+        ],
+        "about": "beats in a bar: 2, 3, 4 or 6 only. For 5 or 7, put the meter in style and expect it to drift"
+      },
+      "keyscale": {
+        "to": [
+          "4.keyscale"
+        ],
+        "about": "such as 'F major' or 'A minor'. A raga has no setting; name its notes in style"
+      },
+      "seed": {
+        "to": [
+          "4.seed",
+          "8.seed"
+        ],
+        "about": "same seed and settings give the same take; change it for another"
+      }
+    },
+    "models": [
+      {
+        "folder": "diffusion_models",
+        "file": "acestep_v1.5_turbo.safetensors",
+        "gb": 4.46,
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/split_files/diffusion_models/acestep_v1.5_turbo.safetensors"
+      },
+      {
+        "folder": "text_encoders",
+        "file": "qwen_0.6b_ace15.safetensors",
+        "gb": 1.11,
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/split_files/text_encoders/qwen_0.6b_ace15.safetensors"
+      },
+      {
+        "folder": "text_encoders",
+        "file": "qwen_1.7b_ace15.safetensors",
+        "gb": 3.45,
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/split_files/text_encoders/qwen_1.7b_ace15.safetensors"
+      },
+      {
+        "folder": "vae",
+        "file": "ace_1.5_vae.safetensors",
+        "gb": 0.32,
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/split_files/vae/ace_1.5_vae.safetensors"
+      }
+    ]
+  },
+  "video-frame": {
+    "file": "video-frame.json",
+    "makes": "one still in the look of a video brief, to agree the style before filming or animating (Z-Image Turbo)",
+    "settings": {
+      "prompt": {
+        "to": [
+          "4.text"
+        ],
+        "required": true,
+        "about": "subject, setting, light, color, lens and framing from the video brief"
+      },
+      "width": {
+        "to": [
+          "6.width"
+        ],
+        "about": "pixels, a multiple of 16"
+      },
+      "height": {
+        "to": [
+          "6.height"
+        ],
+        "about": "pixels, a multiple of 16"
+      },
+      "seed": {
+        "to": [
+          "8.seed"
+        ],
+        "about": "change it for another take"
+      },
+      "model": {
+        "to": [
+          "1.unet_name"
+        ],
+        "about": "another Z-Image Turbo file, such as an int8 one on a small machine"
+      }
+    },
+    "models": [
+      {
+        "folder": "diffusion_models",
+        "file": "z_image_turbo_bf16.safetensors",
+        "gb": 11.46,
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors"
+      },
+      {
+        "folder": "text_encoders",
+        "file": "qwen_3_4b.safetensors",
+        "gb": 7.49,
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors"
+      },
+      {
+        "folder": "vae",
+        "file": "ae.safetensors",
+        "gb": 0.32,
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors"
+      }
+    ]
+  }
+}

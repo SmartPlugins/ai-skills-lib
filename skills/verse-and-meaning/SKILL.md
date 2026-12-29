@@ -1,6 +1,6 @@
 ---
 name: verse-and-meaning
-description: Verse & Meaning gets the words of a song, bhajan, stotram, shloka, poem or recitation and explains them, asking separately which script to show the lyrics in, which language to give the meaning in and which layout to use, such as side by side. Use when the user wants lyrics, a transcription, a transliteration (such as Telugu or Sanskrit in English letters), a translation, a word-by-word meaning, the story behind a verse, or help pronouncing it, from a link, audio file, photo, pasted text or just a title. Make sure to use this skill for requests like what does this song say, give me the lyrics and meaning, write this in Telugu script, or explain this shloka in English, even if they name only one language. For tempo, raga, vocal style or making a similar song, use stem-and-frame instead.
+description: Verse & Meaning gets the words of a song, bhajan, stotram, shloka, poem or recitation and explains them, asking separately which script to show the lyrics in, which language to give the meaning in and which layout to use, such as side by side. Use when the user wants lyrics, a transcription, a transliteration (such as Telugu or Sanskrit in English letters), a translation, a word-by-word meaning, the story behind a verse, help pronouncing it, to hear it recited, or a verse card to print or share, from a link, audio file, photo, pasted text or just a title. Make sure to use this skill for requests like what does this song say, give me the lyrics and meaning, write this in Telugu script, or explain this shloka in English, even if they name only one language. For tempo, raga, vocal style or making a similar song, use stem-and-frame instead.
 license: MIT
 compatibility: Works from text alone. Python 3 runs the script converter. Finding a published text needs web access, and drafting words from audio needs a transcription tool.
 metadata:
@@ -103,6 +103,10 @@ The times must come from the recording. If the stem-and-frame skill is installed
 
 The limits in section 3 apply. For a modern song by someone else, the transcription lists the sections with their times and what each one says in your own words, plus the ♪ stretches, not the words themselves.
 
-## 7. Reply
+## 7. Hear it, or make a card
+
+When the user asks to hear the verse recited, or wants it on a picture to print or share, follow [references/workflows.md](references/workflows.md). Both are optional extras, and the card works without any other app.
+
+## 8. Reply
 
 Lead with one or two sentences on what the piece says. Then the verses and meanings, then a short closing note: source, anything uncertain, and the rights position if it limited the answer. Save it as a file or document only if the user wants to keep or print it.

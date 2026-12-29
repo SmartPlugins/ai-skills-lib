@@ -59,6 +59,7 @@ python scripts/song.py build song.txt -o outdir [--key E]
 | `.mid` | opening in any music app; the words are attached to the notes |
 | `-lead-sheet.md` | words, notes, beats and chords |
 | `-lyrics.txt` | pasting into a generator |
+| `-generator.json` | the settings for a ComfyUI workflow |
 | `-timeline.json` | stem-and-frame's `build_reader.py`, for a read-along page |
 
 Send the guide and the lyrics first; offer the rest. Say plainly that the guide is a sketch for checking the tune, not a finished recording. Without numpy there is no audio: send the MIDI, and offer to install numpy.
@@ -67,7 +68,7 @@ Then ask for one round of listening notes: which line feels wrong, too high, too
 
 ## 5. Finished audio
 
-When the user wants a produced track or a sung voice, follow [references/finished-audio.md](references/finished-audio.md). It picks the best route available: a music tool connected to this session, an app the user already has, or their own voice over the backing track. Write the prompt pack whichever route they take.
+When the user wants a produced track or a sung voice, follow [references/finished-audio.md](references/finished-audio.md). It picks the best route available: a music tool connected to this session, an app the user already has, or their own voice over the backing track. Write the prompt pack whichever route they take. For a user with ComfyUI or VoiceStudio, [references/workflows.md](references/workflows.md) has ready workflows; they are optional.
 
 ## Rights
 

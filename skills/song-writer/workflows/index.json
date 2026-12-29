@@ -1,0 +1,220 @@
+{
+  "sung-song": {
+    "file": "sung-song.json",
+    "makes": "a song with a sung voice (ACE-Step 1.5 turbo). The one for Telugu, Hindi and Sanskrit",
+    "settings": {
+      "lyrics": {
+        "to": [
+          "4.lyrics"
+        ],
+        "required": true,
+        "about": "the words with [Verse] and [Chorus] tags, in their own script"
+      },
+      "language": {
+        "to": [
+          "4.language"
+        ],
+        "required": true,
+        "options": [
+          "ar",
+          "az",
+          "bg",
+          "bn",
+          "ca",
+          "cs",
+          "da",
+          "de",
+          "el",
+          "en",
+          "es",
+          "fa",
+          "fi",
+          "fr",
+          "he",
+          "hi",
+          "hr",
+          "ht",
+          "hu",
+          "id",
+          "is",
+          "it",
+          "ja",
+          "ko",
+          "la",
+          "lt",
+          "ms",
+          "ne",
+          "nl",
+          "no",
+          "pa",
+          "pl",
+          "pt",
+          "ro",
+          "ru",
+          "sa",
+          "sk",
+          "sr",
+          "sv",
+          "sw",
+          "ta",
+          "te",
+          "th",
+          "tl",
+          "tr",
+          "uk",
+          "ur",
+          "vi",
+          "yue",
+          "zh"
+        ],
+        "about": "language code: te, hi, sa, en"
+      },
+      "style": {
+        "to": [
+          "4.tags"
+        ],
+        "required": true,
+        "about": "genre, instruments, voice, energy. 40 to 80 words, no artist names"
+      },
+      "seconds": {
+        "to": [
+          "4.duration",
+          "5.seconds"
+        ],
+        "about": "length, 1 to 1000. Use 20 to 30 for a first test"
+      },
+      "bpm": {
+        "to": [
+          "4.bpm"
+        ],
+        "about": "quarter notes a minute, 10 to 300"
+      },
+      "timesignature": {
+        "to": [
+          "4.timesignature"
+        ],
+        "about": "beats in a bar: 2, 3, 4 or 6 only. For 5 or 7, put the meter in style and expect it to drift"
+      },
+      "keyscale": {
+        "to": [
+          "4.keyscale"
+        ],
+        "about": "such as 'F major' or 'A minor'. A raga has no setting; name its notes in style"
+      },
+      "seed": {
+        "to": [
+          "4.seed",
+          "8.seed"
+        ],
+        "about": "same seed and settings give the same take; change it for another"
+      }
+    },
+    "models": [
+      {
+        "folder": "diffusion_models",
+        "file": "acestep_v1.5_turbo.safetensors",
+        "gb": 4.46,
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/split_files/diffusion_models/acestep_v1.5_turbo.safetensors"
+      },
+      {
+        "folder": "text_encoders",
+        "file": "qwen_0.6b_ace15.safetensors",
+        "gb": 1.11,
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/split_files/text_encoders/qwen_0.6b_ace15.safetensors"
+      },
+      {
+        "folder": "text_encoders",
+        "file": "qwen_1.7b_ace15.safetensors",
+        "gb": 3.45,
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/split_files/text_encoders/qwen_1.7b_ace15.safetensors"
+      },
+      {
+        "folder": "vae",
+        "file": "ace_1.5_vae.safetensors",
+        "gb": 0.32,
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/split_files/vae/ace_1.5_vae.safetensors"
+      }
+    ]
+  },
+  "sung-song-flash": {
+    "file": "sung-song-flash.json",
+    "makes": "a song with a sung voice (ACE Music v1 Flash). Newer and writes a score first. Sings Hindi and English, not Telugu or Sanskrit",
+    "settings": {
+      "style": {
+        "to": [
+          "2.caption",
+          "3.caption"
+        ],
+        "required": true,
+        "about": "genre, language, tempo, key, meter, instruments, voice. This model has no separate settings for them"
+      },
+      "lyrics": {
+        "to": [
+          "2.lyrics",
+          "3.lyrics"
+        ],
+        "required": true,
+        "about": "the words with [Verse] and [Chorus] tags"
+      },
+      "language": {
+        "to": [],
+        "options": [
+          "en",
+          "zh",
+          "ja",
+          "ko",
+          "es",
+          "pt",
+          "fr",
+          "de",
+          "ru",
+          "it",
+          "th",
+          "vi",
+          "id",
+          "sv",
+          "pl",
+          "ms",
+          "uk",
+          "ro",
+          "tl",
+          "hu",
+          "tr",
+          "da",
+          "cs",
+          "hi",
+          "nl",
+          "sr",
+          "af",
+          "bg",
+          "no",
+          "el"
+        ],
+        "about": "checked only; also name the language in style"
+      },
+      "seconds": {
+        "to": [
+          "2.duration",
+          "3.duration"
+        ],
+        "about": "longest length, up to 600. The song may end sooner"
+      },
+      "seed": {
+        "to": [
+          "2.seed",
+          "3.seed",
+          "6.seed"
+        ],
+        "about": "change it for another take"
+      }
+    },
+    "models": [
+      {
+        "folder": "checkpoints",
+        "file": "ace_music_v1_flash_int8_convrot.safetensors",
+        "gb": 6.92,
+        "url": "https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors"
+      }
+    ]
+  }
+}
