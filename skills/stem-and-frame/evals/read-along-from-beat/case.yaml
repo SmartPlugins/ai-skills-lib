@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: read-along-from-beat
+expected_outcome: |
+  Builds one HTML read-along page timed from the stated beat, with music stretches marked and no audio.
+context:
+  scaffold_script: place-files.sh

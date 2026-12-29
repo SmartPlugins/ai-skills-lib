@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: measures-audio-file
+expected_outcome: |
+  Measures the file, reports about 96 BPM and Hindolam-type notes centred on A, labels evidence, and writes generator prompts without inventing instruments.
+context:
+  scaffold_script: place-files.sh

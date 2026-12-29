@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: new-lyrics-from-blueprint
+expected_outcome: |
+  Extracts the structure of the lyric, then writes wholly new lyrics on the new theme that fit the same line lengths and refrain placement.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="A read-along lyrics page with a karaoke feel. Words fill with colour in time, music stretches show notes, and meanings sit beside each verse. It has no audio; the viewer plays the song elsewhere or reads at the song's pace.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;700&family=Anek+Telugu:wght@400;600&family=Anek+Devanagari:wght@400;600&family=Anek+Kannada:wght@400;600&family=Anek+Malayalam:wght@400;600&family=Anek+Gujarati:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b3a40;--deep:#072b30;--ink:#f4fbf8;--dim:#9fc3c1;--gold:#ffd23f;--rule:#2a6066}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Anek Latin","Anek Telugu","Anek Devanagari","Anek Kannada","Anek Malayalam","Anek Gujarati","Nirmala UI","Noto Sans Telugu","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--dim)}button:focus-visible,input:focus-visible,.line:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header,main{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding-top:28px}h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 6px;font-weight:700;text-wrap:balance}
+header p{margin:0;color:var(--dim);max-width:65ch}.opts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+</style>
+<header>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <div class="opts" id="opts">
+    <button id="bAlt" aria-pressed="true">Second script</button>
+    <button id="bMean" aria-pressed="true">Meaning</button>
+    <button id="bFollow" aria-pressed="true">Follow along</button>
+    <button id="bTime" aria-pressed="false">Set timing</button>
+  </div>
+</header>
+<style>
+main{padding-bottom:210px}
+.sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:8px 40px;padding:26px 0;border-top:1px solid var(--rule)}
+.one .sec{grid-template-columns:minmax(0,1fr)}.sec h2{grid-column:1/-1;font-size:15px;font-weight:600;color:var(--dim);margin:0}
+.line{display:block;padding:7px 0;cursor:pointer;scroll-margin:38vh;border-radius:6px}
+.t{font-size:clamp(23px,3.4vw,32px);line-height:1.45;font-weight:600}.a{display:block;color:var(--dim);font-size:17px}.m{display:block;font-size:16px;color:var(--ink)}
+.w{color:var(--dim);transition:color .15s}.done .w{color:var(--ink)}.w.past{color:var(--gold)}
+.w.now{background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--ink) var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.now .t{text-decoration:none}.verse{font-size:18px;color:var(--ink);margin:8px 0 0;max-width:42ch}.sec:not(.on) .verse{color:var(--dim)}
+.music{display:flex;align-items:center;gap:14px;padding:18px 0;border-top:1px solid var(--rule);color:var(--dim);cursor:pointer;scroll-margin:38vh}
+.notes{font-size:26px;letter-spacing:.35em;line-height:1}.notes i{font-style:normal;opacity:.35}.notes i.lit{opacity:1;color:var(--gold)}
+#end{padding:26px 0;border-top:1px solid var(--rule)}#end h2{font-size:22px;margin:0 0 10px}#end p{max-width:65ch;margin:0 0 12px}
+.noalt .a,.nomean .m,.nomean .verse,.nomean #end{display:none}.nomean .sec{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="song"></main>
+<style>
+#dock{position:fixed;inset:auto 0 0;background:var(--deep);border-top:1px solid var(--rule);padding:12px 20px 14px}
+#dock>div{max-width:1080px;margin:0 auto}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#play{background:var(--gold);border-color:var(--gold);color:var(--deep);font-weight:700;min-width:96px}
+#clock{font-variant-numeric:tabular-nums;margin-left:auto}#bar{position:relative;height:26px;margin-bottom:8px}
+#map{position:absolute;inset:10px 0;height:6px;border-radius:3px;overflow:hidden;background:var(--rule)}#map i{position:absolute;top:0;bottom:0;background:var(--dim)}
+#seek{position:absolute;inset:0;width:100%;margin:0;height:26px;accent-color:var(--gold);background:none;-webkit-appearance:none;appearance:none}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold)}#seek::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--gold)}
+#say{margin:8px 0 0;color:var(--dim);font-size:15px}#tapper button{min-height:56px}#tap{background:var(--gold);color:var(--deep);font-weight:700;flex:1}
+#out{width:100%;height:90px;margin-top:8px;font:13px/1.4 monospace;background:var(--bg);color:var(--ink);border:1px solid var(--rule)}
+</style>
+<div id="dock"><div>
+  <div id="player">
+    <div id="bar"><div id="map"></div><input id="seek" type="range" min="0" step="0.05" value="0" aria-label="Position in the song"></div>
+    <div class="row">
+      <button id="play">Play</button><button id="again">Restart</button>
+      <button id="early" aria-label="Words are late: move them half a second earlier">Words late</button>
+      <button id="late" aria-label="Words are early: move them half a second later">Words early</button>
+      <span id="clock"></span>
+    </div>
+    <p id="say">No sound here. Start the song on your own player and press Play at the same moment.</p>
+  </div>
+  <div id="tapper" hidden>
+    <div class="row"><button id="tap">Start when the song starts</button><button id="undo">Undo</button><button id="stop">Finish</button></div>
+    <p id="tapsay" role="status"></p>
+    <textarea id="out" hidden readonly aria-label="Timings to copy"></textarea>
+  </div>
+</div></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),R=D.rows,key='read-along:'+D.title;
+const store={get(){try{return JSON.parse(localStorage.getItem(key))}catch{return null}},set(v){try{localStorage.setItem(key,JSON.stringify(v))}catch{}}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const saved=store.get();if(saved&&saved.length===R.length)setTimes(saved);
+$('title').textContent=D.title;$('sub').textContent=D.subtitle||'';
+const song=$('song'),place=D.meaning||'verse';if(D.layout==='one'||place!=='verse')song.className='one';
+let sec=null,secI=-1,left=null,named=-1;
+R.forEach((r,i)=>{
+  if(r.kind==='music'){
+    const m=el('div','music');m.append(el('span','notes'),el('span','',r.label));for(let k=0;k<6;k++)m.firstChild.append(el('i','',k%2?'♫':'♪'));
+    m.setAttribute('role','button');m.tabIndex=0;song.append(m);r.el=m;sec=null;secI=-1;return}
+  if(!sec||r.section!==secI){
+    secI=r.section;const s=D.sections[secI];sec=el('section','sec');const fresh=named!==secI;named=secI;if(s.label&&fresh)sec.append(el('h2','',s.label));
+    left=el('div');sec.append(left);if(place==='verse'&&s.meaning&&fresh)sec.append(el('p','verse',s.meaning));song.append(sec)}
+  const L=el('div','line'),t=el('span','t');L.tabIndex=0;L.setAttribute('role','button');
+  r.w=r.words.map((w,k)=>{const s=el('span','w',w[2]);if(k)t.append(' ');t.append(s);return s});L.append(t);
+  if(r.alt)L.append(el('span','a',r.alt));if(place==='line'&&r.meaning)L.append(el('span','m',r.meaning));
+  left.append(L);r.el=L;r.sec=sec});
+if(place==='end'){const e=el('div');e.id='end';e.append(el('h2','','Meaning'));const seen=new Set;D.sections.forEach(s=>{if(s.meaning&&!seen.has(s.meaning)){seen.add(s.meaning);const p=el('p');p.append(el('strong','',s.label+': '),s.meaning);e.append(p)}});song.append(e)}
+if(!R.some(r=>r.alt))$('bAlt').hidden=true;if(!D.sections.some(s=>s.meaning)&&!R.some(r=>r.meaning))$('bMean').hidden=true;
+
+let at=0,from=0,on=false,cur=-1,follow=true,rest=0,lock=null,tapping=false;
+const now=()=>on?Math.min(D.duration,at+(performance.now()-from)/1000):at,fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function setTimes(ts){R.forEach((r,i)=>{const[a,b]=ts[i],k=(b-a)/((r.end-r.start)||1);if(r.words)r.words=r.words.map(w=>[a+(w[0]-r.start)*k,a+(w[1]-r.start)*k,w[2]]);r.start=a;r.end=b})}
+function map(){$('map').replaceChildren(...R.filter(r=>r.kind==='line').map(r=>{const i=el('i');i.style.left=r.start/D.duration*100+'%';i.style.width=(r.end-r.start)/D.duration*100+'%';return i}));$('seek').max=D.duration}
+function paint(){
+  const t=now();let k=-1;for(let i=0;i<R.length&&R[i].start<=t+.01;i++)k=i;
+  if(k!==cur){R.forEach((r,i)=>{r.el.classList.toggle('done',i<k);r.el.classList.toggle('now',i===k);r.el.toggleAttribute('aria-current',i===k);
+      if(r.w&&i!==k)r.w.forEach(w=>{w.className='w'})});
+    document.querySelectorAll('.sec.on').forEach(s=>s.classList.remove('on'));if(R[k]?.sec)R[k].sec.classList.add('on');cur=k;
+    if(k>=0&&follow&&(on||tapping)&&performance.now()>rest)R[k].el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  const r=R[k];
+  if(r?.w)r.w.forEach((w,i)=>{const[a,b]=r.words[i];w.className='w'+(t>=b?' past':t>=a?' now':'');if(t>=a&&t<b)w.style.setProperty('--p',(100*(t-a)/(b-a)).toFixed(0)+'%')});
+  R.forEach((m,i)=>{if(m.kind==='music'){const f=Math.max(0,Math.min(1,(t-m.start)/(m.end-m.start)));[...m.el.firstChild.children].forEach((n,j)=>n.classList.toggle('lit',i===k&&j<=f*6))}});
+  $('seek').value=t;$('clock').textContent=fmt(t)+' / '+fmt(D.duration);if(on&&t>=D.duration)pause()}
+function loop(){if(!on)return;paint();requestAnimationFrame(loop)}
+async function play(){if(at>=D.duration)at=0;from=performance.now();on=true;$('play').textContent='Pause';loop();try{lock=await navigator.wakeLock?.request('screen')}catch{}}
+function pause(){at=now();on=false;$('play').textContent='Play';lock?.release?.();lock=null;paint()}
+function go(t){at=Math.max(0,Math.min(D.duration,t));from=performance.now();rest=0;paint()}
+$('play').onclick=()=>on?pause():play();$('again').onclick=()=>{cur=-2;go(0)};$('early').onclick=()=>go(now()+.5);$('late').onclick=()=>go(now()-.5);$('seek').oninput=e=>go(+e.target.value);
+const pick=e=>{const i=R.findIndex(r=>r.el===e.target.closest('.line,.music'));if(i>=0&&!tapping)go(R[i].start)};
+song.onclick=pick;song.onkeydown=e=>{if(e.key==='Enter')pick(e)};
+for(const x of['wheel','touchmove'])addEventListener(x,()=>{rest=performance.now()+4000},{passive:true});
+const flip=(b,c)=>{$(b).onclick=()=>{const v=$(b).getAttribute('aria-pressed')!=='true';$(b).setAttribute('aria-pressed',v);if(c)song.classList.toggle(c,!v);else follow=v}};
+flip('bAlt','noalt');flip('bMean','nomean');flip('bFollow');
+
+// Set timing by hand: tap once as each line or ♪ stretch begins.
+let taps=[],t0=0;
+const next=()=>{const r=R[taps.length];$('tapsay').textContent=!t0?'Play the song on your own player. You will tap once at the start of each line, and once when a ♪ stretch begins.':r?'Next tap: '+(r.kind==='music'?'♪ '+r.label:r.text):'All lines are timed. Press Finish when the song ends.';$('tap').textContent=t0?'Tap':'Start when the song starts'};
+$('bTime').onclick=()=>{tapping=!tapping;if(on)pause();$('bTime').setAttribute('aria-pressed',tapping);$('tapper').hidden=!tapping;$('player').hidden=tapping;$('out').hidden=true;taps=[];t0=0;next()};
+function tap(){if(!t0){t0=performance.now();if(R[0].start<.05&&R[0].kind==='music')taps.push(0);next();return}
+  if(taps.length>=R.length)return;taps.push((performance.now()-t0)/1000);at=R[taps.length-1].start;cur=-2;paint();next()}
+$('tap').onclick=tap;$('undo').onclick=()=>{taps.pop();next()};
+$('stop').onclick=async()=>{if(taps.length<R.length){$('tapsay').textContent=(R.length-taps.length)+' still to tap. Undo a mistake, or press Set timing to leave without saving.';return}
+  const end=(performance.now()-t0)/1000,ts=taps.map((a,i)=>{const b=taps[i+1]??end;return[+a.toFixed(2),+(R[i].kind==='line'&&R[i+1]?.kind!=='music'?b:Math.max(a+.5,b)).toFixed(2)]});
+  setTimes(ts);D.duration=end;map();store.set(ts);const txt=JSON.stringify(ts);$('out').value=txt;$('out').hidden=false;
+  $('tapsay').textContent='Saved in this browser. Copy the numbers below to make them permanent.';try{await navigator.clipboard.writeText(txt);$('tapsay').textContent='Saved in this browser, and copied. Paste them to Claude to make them permanent.'}catch{}cur=-2;go(0)};
+addEventListener('keydown',e=>{if(e.target.matches('textarea'))return;if(e.code==='Space'){e.preventDefault();if(!e.repeat)tapping?tap():$('play').click()}
+  if(tapping||e.target.id==='seek')return;if(e.key==='ArrowRight')go(now()+.5);if(e.key==='ArrowLeft')go(now()-.5)});
+addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault()});
+map();paint();
+}
+</script>
+</body>
+</html>

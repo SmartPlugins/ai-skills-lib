@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: unreachable-video-link
+expected_outcome: |
+  Says the video could not be watched, uses only the supplied page text, leaves the rest Unknown, and offers the portable prompt.
+context:
+  scaffold_script: place-files.sh

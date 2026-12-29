@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: studio-down-falls-back
+expected_outcome: |
+  Finds the configured voice studio is not answering, says so in a line, and names what this machine would use instead without downloading anything or asking for the PIN.
