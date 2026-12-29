@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lead-sheet-on-request
+expected_outcome: |
+  Makes a Markdown lead sheet straight from the user's own words and notes, without a full anatomy, and raises the line where the notes and syllables don't agree instead of quietly inventing a note.
+context:
+  scaffold_script: place-files.sh
