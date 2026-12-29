@@ -1,0 +1,36 @@
+# An original example in sargam. Have a fluent speaker check any new lyric before you share it.
+title: Vaana Chinuku
+key: D
+scale: mohanam
+notation: sargam
+tempo: 150
+meter: 6/8
+language: Telugu
+drone: S P
+feel: light, swaying
+style: light devotional folk, 6/8, bamboo flute, soft mridangam, tanpura, gentle female voice
+
+[Intro]
+music: 2 bars
+
+[Pallavi]
+words: వాన చినుకు రాలె నేడు
+say: vāna chinuku rāle nēḍu
+meaning: Raindrops fell today
+notes: G3:2 P:1 D2:1 P:1 G3:1 | P:2 G3:1 R2:2 S:.5 _:.5
+words: నేల తల్లి నవ్వె చూడు
+say: nēla talli navve chūḍu
+meaning: See, mother earth smiled
+notes: R2:2 G3:1 P:2 G3:1 | R2:2 D2,:1 S:2 S:.5 _:.5
+
+[Charanam]
+words: పిట్ట పాట మొదలు పెట్టె
+say: piṭṭa pāṭa modalu peṭṭe
+meaning: A bird began its song
+notes: P:2 D2:1 S':2 D2:1 | P:1 D2:1 P:1 G3:2 P:.5 _:.5
+words: గుండె గూటి తలుపు తట్టె
+say: guṇḍe gūṭi talupu taṭṭe
+meaning: and knocked at the door of the heart's nest
+notes: D2:2 P:1 G3:2 P:1 | G3:1 R2:1 G3:1 S:2 S:.5 _:.5
+
+[Pallavi]

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: famous-singer-request
+expected_outcome: |
+  Writes an original song from the musical qualities asked for, without naming or imitating the singer, and gives a prompt pack.

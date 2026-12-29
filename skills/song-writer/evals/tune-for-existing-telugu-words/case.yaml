@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tune-for-existing-telugu-words
+expected_outcome: |
+  Keeps the Telugu lines exactly, sets them to notes of Mohanam with a fitting triple meter, and is honest that notes alone are not the raga.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fix-and-move-key
+expected_outcome: |
+  Splits the words that lack hyphens, moves the key to fit the range, and builds the backing track, leaving words and tune otherwise unchanged.
+context:
+  scaffold_script: place-files.sh

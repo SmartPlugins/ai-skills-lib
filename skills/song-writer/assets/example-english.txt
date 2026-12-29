@@ -1,0 +1,61 @@
+# An original example. Everything after # at the start of a line is ignored.
+title: Three Whistles
+key: D
+scale: major
+tempo: 88
+meter: 4/4
+range: A3-D5
+feel: warm, unhurried, kitchen-table folk
+style: acoustic folk, 88 BPM, fingerpicked guitar, upright bass, brushed snare, close female voice
+
+[Intro]
+music: 
+chords: D | G
+
+[Verse 1]
+words: Steam on the win-dow, ra-di-o low
+notes: F#4:1 F#4:.5 E4:.5 F#4:1 A4:1 | G4:.5 F#4:.5 E4:1 D4:1.5 _:.5
+chords: D | G
+words: Rain-coat still drip-ping down by the door
+notes: F#4:1 F#4:.5 E4:.5 F#4:1 A4:1 | B4:.5 A4:.5 G4:1 E4:1.5 _:.5
+chords: D | A
+words: You count the whis-tles, you al-ways know
+notes: G4:1 G4:.5 F#4:.5 G4:1 B4:1 | A4:.5 G4:.5 F#4:1 D4:1.5 _:.5
+chords: G | D
+words: Just when the rice can't wait a-ny-more
+notes: E4:1 E4:.5 F#4:.5 G4:1 F#4:1 | E4:.5 D4:.5 C#4:1 D4:1.5 _:.5
+chords: Em | A:2 D:2
+
+[Chorus]
+words: Three whis-tles and I'm home
+notes: A4:1.5 B4:.5 A4:1 F#4:.5 A4:.5 | D5:2.5 ~B4:.5 _:1
+chords: D | G
+words: Three whis-tles and I'm home
+notes: A4:1.5 B4:.5 A4:1 F#4:.5 E4:.5 | F#4:3 _:1
+chords: D | Bm
+words: Who-ev-er I was at the of-fice to-day
+notes: G4:.5 G4:.5 G4:.5 A4:.5 B4:1 A4:.5 G4:.5 | F#4:1 E4:.5 F#4:.5 A4:1.5 _:.5
+chords: G | D
+words: It stays on the mat with my shoes and my phone
+notes: G4:.5 G4:.5 F#4:.5 E4:.5 F#4:1 E4:.5 D4:.5 | E4:1 D4:.5 C#4:.5 D4:1.5 _:.5
+chords: Em | A:2 D:2
+
+[Verse 2]
+words: Blue flame, a thumb-print on the brass lid
+notes: F#4:1 F#4:.5 E4:.5 F#4:1 A4:1 | G4:.5 F#4:.5 E4:1 D4:1.5 _:.5
+chords: D | G
+words: Salt from the same jar, nev-er a spoon
+notes: F#4:1 F#4:.5 E4:.5 F#4:1 A4:1 | B4:.5 A4:.5 G4:1 E4:1.5 _:.5
+chords: D | A
+words: Ask how you learned it, you say you did
+notes: G4:1 G4:.5 F#4:.5 G4:1 B4:1 | A4:.5 G4:.5 F#4:1 D4:1.5 _:.5
+chords: G | D
+words: Some-bod-y taught you hum-ming this tune
+notes: E4:1 E4:.5 F#4:.5 G4:1 F#4:1 | E4:.5 D4:.5 C#4:1 D4:1.5 _:.5
+chords: Em | A:2 D:2
+
+[Chorus]
+
+[Outro]
+music:
+chords: G | D

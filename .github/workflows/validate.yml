@@ -30,6 +30,13 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         run: python scripts/check_versions.py "${GITHUB_REF_NAME}"
 
+      - name: Song examples pass and the shared meter script is the same in both skills
+        run: |
+          cmp skills/stem-and-frame/scripts/lyric_meter.py skills/song-writer/scripts/lyric_meter.py
+          for song in skills/song-writer/assets/example-*.txt; do
+            python skills/song-writer/scripts/song.py build "$song" -o "$RUNNER_TEMP/songs"
+          done
+
       - name: Validate plugin.json against its declared schema
         run: |
           python -m venv "$RUNNER_TEMP/schema-venv"
@@ -55,6 +62,6 @@ jobs:
           npm install --global @openai/codex
           codex plugin marketplace add .
           codex plugin add ai-skills-lib@smartplugins
-          for skill in raindrop-it bookmark-hyperalabs stem-and-frame verse-and-meaning; do
+          for skill in raindrop-it bookmark-hyperalabs stem-and-frame song-writer verse-and-meaning; do
             test -f "$HOME"/.codex/plugins/cache/smartplugins/ai-skills-lib/*/skills/"$skill"/SKILL.md
           done

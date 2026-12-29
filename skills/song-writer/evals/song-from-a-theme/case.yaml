@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: song-from-a-theme
+expected_outcome: |
+  Writes an original song using the user's details, fits a tune to it, passes the checker, and hands over lyrics and a guide track without needing a music app.

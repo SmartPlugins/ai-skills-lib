@@ -9,7 +9,7 @@
     {
       "name": "ai-skills-lib",
       "source": "./",
-      "description": "All skills together: save and describe links in Raindrop.io (raindrop-it), bookmark Hyperautomation Labs PDFs (bookmark-hyperalabs), break down songs and music videos to make new ones (stem-and-frame), and explain lyrics and verses across scripts and languages (verse-and-meaning).",
+      "description": "All skills together: save and describe links in Raindrop.io (raindrop-it), bookmark Hyperautomation Labs PDFs (bookmark-hyperalabs), break down songs and music videos to make new ones (stem-and-frame), write original songs (song-writer), and explain lyrics and verses across scripts and languages (verse-and-meaning).",
       "version": "0.1.3"
     },
     {
@@ -58,6 +58,22 @@
       "keywords": [
         "music",
         "lyrics"
+      ]
+    },
+    {
+      "name": "song-writer",
+      "source": "./skills/song-writer",
+      "description": "Song Writer: turn a theme, poem or brief into an original song with words, tune, chords, and guide and backing tracks to sing over.",
+      "version": "0.1.3",
+      "author": {
+        "name": "SmartPlugins - Arun Sashayala",
+        "url": "https://github.com/SmartPlugins"
+      },
+      "license": "MIT",
+      "repository": "https://github.com/SmartPlugins/ai-skills-lib",
+      "keywords": [
+        "music",
+        "songwriting"
       ]
     },
     {
