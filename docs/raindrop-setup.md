@@ -22,4 +22,5 @@ The bookmark description is Raindrop's `excerpt` field, separate from `note`. Th
 ## Notes
 
 - Semantic tag search (`find_tags` with `search`) and duplicate detection need a Raindrop Pro account. The skills work without it by matching exact names.
+- The default tags in `skills/raindrop-it/SKILL.md` (section 2) and the `Tech › Repos` collection match the author's library. Change them to match yours.
 - Collections and tags are reused by exact name. If a tag or collection is missing, the skills offer it as a choice.

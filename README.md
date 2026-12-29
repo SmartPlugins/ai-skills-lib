@@ -141,8 +141,8 @@ ai-skills-lib/
 
 ## Design notes
 
-- **Ask before creating.** Collections and new tags are only created after the user says yes. Until then, bookmarks go to Unsorted.
-- **Don't guess blocked content.** Facebook, Instagram, TikTok and Threads often block automated reads. The skills ask for pasted captions or screenshots, and only use the `needs-context` tag if there is no text.
+- **Ask before creating.** Collections and new tags are only created after the user says yes, except the "Needs Context" tag that marks links the skills couldn't read. Until then, bookmarks go to Unsorted.
+- **Don't guess blocked content.** Facebook, Instagram, TikTok and Threads often block automated reads. The skills ask for pasted captions or screenshots, and only use the "Needs Context" tag if there is no text.
 - **Clean links.** Tracking parameters (`fbclid`, `utm_*`, `igsh`, `si`, `mibextid`) are stripped. Post identifiers are kept.
 - **Repos are separate bookmarks, on request.** Repos found in a post are listed in the main note, and a separate bookmark is created only after a yes.
 
