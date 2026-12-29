@@ -39,11 +39,11 @@ Never ask for passwords or enter credentials.
 - **Tags** (usually 2–5, by topic): call `find_tags` with no arguments to get the user's full tag list, then pick from it and copy the spelling exactly, including capitals, spaces and hyphens ("AI Tools", not "ai-tools"). Raindrop treats a different spelling as a different tag, which splits the topic in two.
   - If two existing tags mean the same thing, use the one with more bookmarks ("GitHub Repos", not "github").
   - Tag what the link is about, not where it came from: no platform or format tags such as "facebook" or "reel". The title already ends with the source.
-  - Start with the tags in this table, then add narrower ones that fit. Combine rows when more than one applies, such as a repo for a desktop app. Skip any that are not in the user's list. (These defaults belong to one Raindrop library; change them to match yours. See docs/raindrop-setup.md.)
+  - Start with the tags in this table, then add narrower ones that fit. Combine rows when more than one applies: a repo for a Windows app gets GitHub Repos, Tools-Desktop and Tools-Win. Skip any that are not in the user's list. (These defaults belong to one Raindrop library; change them to match yours. See docs/raindrop-setup.md.)
 
     | The link is | Start with | Then, if it fits |
     |---|---|---|
-    | GitHub repo | GitHub Repos | open-source, AI Tools, AI Agents, Dev Tools |
+    | GitHub repo | GitHub Repos, plus the row for what the software is | open-source, AI Agents, Dev Tools |
     | AI skill or plugin | AI Skill or AI Plugin | Claude, Skill library |
     | AI app or service | AI Tools | Video Gen, Local AI, AI Routers, FreeAI |
     | AI explainer or course | AI Concepts or AI Learning | AI Agents, AI Architecture, MCP |
