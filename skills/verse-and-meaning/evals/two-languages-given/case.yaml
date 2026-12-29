@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: two-languages-given
+expected_outcome: |
+  Shows the Sanskrit in Telugu script and gives the meaning in English, without asking again.
+context:
+  scaffold_script: place-files.sh

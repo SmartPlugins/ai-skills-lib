@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: odd-meter-and-blank-theme
+expected_outcome: |
+  Finds the five-beat grouping instead of quoting a misleading slow BPM, carries it into the prompts, and handles the blank theme by choosing one, saying so, and asking for the real one.
+context:
+  scaffold_script: place-files.sh

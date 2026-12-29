@@ -10,6 +10,8 @@ Claude Code (the bundle `ai-skills-lib` or a single skill, from the `smartplugin
 2. Copy the skill folder you want into your skills directory:
    - `skills/raindrop-it/` → `raindrop-it`
    - `skills/bookmark-hyperalabs/` → `bookmark-hyperalabs`
+   - `skills/stem-and-frame/` → `stem-and-frame` (copy the whole folder, it has scripts)
+   - `skills/verse-and-meaning/` → `verse-and-meaning` (copy the whole folder, it has scripts)
 3. Restart the app or reload skills so it picks them up.
 4. Check that the skill appears in the skill list. Type `/raindrop-it` or send a link to confirm.
 

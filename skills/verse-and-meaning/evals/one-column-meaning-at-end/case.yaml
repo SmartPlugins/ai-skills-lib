@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: one-column-meaning-at-end
+expected_outcome: |
+  Shows all the words first in English letters with nothing between the lines, then the English meaning after them, in one column.
+context:
+  scaffold_script: place-files.sh
