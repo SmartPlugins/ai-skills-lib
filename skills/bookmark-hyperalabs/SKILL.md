@@ -23,13 +23,13 @@ This skill has two parts: resolve the link into a checked PDF with a description
    2. **Reveal it through the sign-up form** (see "Revealing a gated PDF link" below). The form is the one with an email field and a button such as "Subscribe + Send PDF".
    3. **Ask the user** to open the landing page, submit it themselves, and paste the PDF link (or its filename) from the "Your guide is ready" button. Do this if no browser or shell tool is available, or if the form fails.
 4. Validate the PDF: WebFetch the PDF link and confirm it is a PDF and its title or summary matches the landing page (when the landing page is unknown, confirm it is a PDF with a clear title and summary). Stop if it fails.
-   - If the PDF is not found or does not match, do NOT bookmark the PDF. Tell the user in one line which step failed, and offer to save the landing page instead with the tag `needs-context`.
+   - If the PDF is not found or does not match, do NOT bookmark the PDF. Tell the user in one line which step failed, and offer to save the landing page instead with the tag "Needs Context".
 5. Build the result:
    - **Link**: the PDF URL.
    - **Title**: the PDF title with "(PDF)" appended.
    - **Description**: a factual summary of the PDF, using the landing page.
    - **Note**: the landing page description and price, the landing page URL and the slug (leave out whatever is unknown), and the source "Hyperautomation Labs".
-   - **Suggested tags**: 2-4 lowercase, hyphenated topic tags based on the content.
+   - **Suggested tags**: 2-4 topic tags based on the content. If you can see the user's existing tags, use those with their exact spelling.
 
 ### Revealing a gated PDF link
 Submitting the form signs the entered address up to the Hyperautomation AI Report newsletter and sends the guide by email; the page then shows the PDF link. Say this to the user in one line before you submit. Rules:
