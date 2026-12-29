@@ -1,6 +1,6 @@
 ---
 name: stem-and-frame
-description: Stem & Frame maps the hidden anatomy of music and motion, then helps make something new from it. Use when the user likes a song, bhajan, recitation, chant, poem reading or music video and wants to understand it or make something similar. Breaks it into music, vocals, recitation, lyrics and, for a video, theme and visuals, then writes ready-to-use briefs and prompts for a new version with new lyrics, and can build a karaoke-style read-along page timed from the song. Also use it to make a karaoke track, remove or isolate vocals, or pull the sound out of a video. Make sure to use this skill when the user shares a YouTube link, audio or video file, or lyrics and asks for the anatomy, attributes, details, key, tempo, raga, voice profile, style prompt or theme, or says recreate this, make one like this, same tune feel with new words, or what makes this song work, even if they never say analysis. Not for just saving a link or trimming a clip.
+description: Stem & Frame maps the hidden anatomy of music and motion, then helps make something new from it. Use when the user likes a song, bhajan, recitation, chant, poem reading or music video and wants to understand it or make something similar. Breaks it into music, vocals, recitation, lyrics and, for a video, theme and visuals, then writes ready-to-use briefs and prompts for a new version with new lyrics, and can build a karaoke-style read-along page or a lead sheet with words, notes and beats. Also use it to make a karaoke track, remove or isolate vocals, or pull the sound out of a video. Make sure to use this skill when the user shares a YouTube link, audio or video file, or lyrics and asks for the anatomy, attributes, details, key, tempo, raga, voice profile, style prompt or theme, or says recreate this, make one like this, same tune feel with new words, or what makes this song work, even if they never say analysis. Not for just saving a link or trimming a clip.
 license: MIT
 compatibility: Measuring needs either a browser tool that can run JavaScript in the page, or Python 3 with numpy plus ffmpeg for a file. Vocal splitting and timing from a recording use optional downloads, or a VoiceStudio app if the user has one. Without them it works from text and labels the gaps.
 metadata:
@@ -103,7 +103,13 @@ If the user gave a new theme, write the new lyrics too. If they asked for lyrics
 
 When there are words to show, whether from the song or newly written, offer a read-along page: words that fill in time, ♪ for the music stretches, meaning beside each verse, no audio. The timing comes from the analysis above, so new lyrics can run on the original song's timing, and a song that isn't recorded yet can run on its planned beat. Follow [references/read-along.md](references/read-along.md). Build it only when the user wants it.
 
-## 6. Karaoke tracks and vocals
+## 6. Offer the lead sheet
+
+A lead sheet is the song on paper for a singer or player: each line's words, with the note and the number of beats under every syllable. It is optional. When the user asks for one, make it, and skip the parts of the anatomy it doesn't need. Otherwise, once there are words the user may use, offer it in the same line as the read-along, and make it only if they say yes.
+
+Follow [references/lead-sheet.md](references/lead-sheet.md). It is a Markdown file unless they ask for another format. The notes must come from somewhere real: the user, a score or MIDI file, or a new tune written for the new words. No script here can write down a tune by listening, so without a source leave the notes out and say so.
+
+## 7. Karaoke tracks and vocals
 
 When the user wants the voice taken out, the music taken out, or the sound pulled from a video, go straight to [references/stems.md](references/stems.md); the full anatomy isn't needed. A karaoke track plus the read-along page makes a complete sing-along.
 
@@ -118,4 +124,4 @@ If the user has a VoiceStudio or OmniVoice app and wants the listening done ther
 
 ## Reply
 
-Give the brief, ending with the prompts. Then one or two lines: what to check by ear, and one next step. Before sending, reread the paragraphs and delete any that only repeat their table. Save it as a file or document only if the user wants to keep it.
+For a lead sheet, read-along or karaoke track asked for by itself, hand over that file as its reference describes. Otherwise give the brief, ending with the prompts. Then one or two lines: what to check by ear, and one next step. Before sending, reread the paragraphs and delete any that only repeat their table. Save it as a file or document only if the user wants to keep it.
